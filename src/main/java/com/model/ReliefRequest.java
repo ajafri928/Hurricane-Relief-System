@@ -108,7 +108,7 @@ public class ReliefRequest {
      * @param status the new status
      */
     public void cancel() {
-        // Stub: there's no CANCELLED status in ReliefRequestStatus yet
+        status = ReliefRequestStatus.CANCELLED;
     }
 
     /**
@@ -204,6 +204,11 @@ public class ReliefRequest {
     public void setDestinationShelter(Shelter destinationShelter) {
         this.destinationShelter = destinationShelter;
     }
+
+        /** @param description extra details about the request */
+    public void setDescription(String description){ 
+        this.description = description;
+      }
 
     /**  Returns extra details about the request
      * */
