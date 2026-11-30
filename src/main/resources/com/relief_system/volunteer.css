@@ -1,0 +1,78 @@
+.role-card {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 18 16 18 16;
+    -fx-cursor: hand;
+}
+
+.role-card-blue {
+    -fx-background-color: #e8eef9;
+    -fx-border-color: #1f4e9c;
+}
+
+.role-icon-red {
+    -fx-background-color: #c62828;
+    -fx-background-radius: 7;
+}
+
+.list-title {
+    -fx-text-fill: #111827;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.request-card {
+    -fx-cursor: hand;
+}
+
+.request-card:hover {
+    -fx-border-color: #1f4e9c;
+}
+
+.availability-card {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 14 16 14 16;
+}
+
+.availability-card.available {
+    -fx-background-color: #f0fdf4;
+    -fx-border-color: #16a34a;
+}
+
+.availability-dot {
+    -fx-background-color: #9ca3af;
+    -fx-background-radius: 5;
+    -fx-min-width: 10;
+    -fx-min-height: 10;
+    -fx-max-width: 10;
+    -fx-max-height: 10;
+}
+
+.available .availability-dot {
+    -fx-background-color: #16a34a;
+}
+
+.soft-circle {
+    -fx-background-color: #e6edf9;
+    -fx-background-radius: 36;
+}
+
+.soft-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #1f4e9c;
+    -fx-stroke-width: 1.8;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.recommend-text {
+    -fx-text-fill: #15803d;
+    -fx-font-size: 13px;
+}

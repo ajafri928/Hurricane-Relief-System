@@ -23,7 +23,7 @@ public class App extends Application {
     public void start(Stage stage) {
         String firstScreen = START_SCREEN;
         if (DEV_LOGIN != null && ReliefSystem.getInstance().signIn(DEV_LOGIN[0], DEV_LOGIN[1])) {
-            firstScreen = "home";
+            firstScreen = Ui.homeFor(ReliefSystem.getInstance().getCurrentUser());
         }
 
         Parent root = loadFXML(firstScreen);

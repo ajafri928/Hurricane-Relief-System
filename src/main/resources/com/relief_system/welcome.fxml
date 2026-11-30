@@ -40,7 +40,7 @@
       <Region VBox.vgrow="ALWAYS" />
 
       <!-- Volunteer card -->
-      <HBox styleClass="volunteer-card" alignment="CENTER_LEFT" spacing="12.0" maxWidth="Infinity">
+      <HBox styleClass="volunteer-card" alignment="CENTER_LEFT" spacing="12.0" maxWidth="Infinity" onMouseClicked="#volunteer">
          <children>
             <StackPane styleClass="volunteer-icon" prefWidth="34.0" prefHeight="34.0"
                        minWidth="34.0" maxWidth="34.0" maxHeight="34.0">

@@ -36,7 +36,7 @@ public class LoginController {
     private void logIn() {
         if (ReliefSystem.getInstance().signIn(usernameField.getText(), passwordField.getText())) {
             failedTries = 0;
-            App.setRoot("home");
+            App.setRoot(Ui.homeFor(ReliefSystem.getInstance().getCurrentUser()));
             return;
         }
         failedTries++;
@@ -70,6 +70,6 @@ public class LoginController {
 
     @FXML
     private void volunteer() {
-        // TODO: volunteer log in
+        App.setRoot("volunteer-signup");
     }
 }
