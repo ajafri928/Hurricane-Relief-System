@@ -1,15 +1,27 @@
 package com.controllers;
 
-import java.io.IOException;
-
-import com.relief_system.App;
-
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
+import model.*;
 
 public class CreateController {
 
     @FXML
-    private void switchToPrimary() throws IOException {
-        App.setRoot("new");
+    private Button secondaryButton;
+
+    @FXML 
+    private TextField txt_password;
+
+    @FXML
+    private TextField txt_username;
+
+    @FXML
+    void login(ActionEvent event) {
+        String userName = txt_username.getText();
+        String password = txt_password.getText();
+        System.out.println("Your name is " + userName + "pass " + password);
     }
+
 }
