@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<VBox styleClass="home-root" prefWidth="400.0" prefHeight="760.0" stylesheets="@styles.css, @volunteer.css, @part-b.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.relief_system.HurricaneTrackerController">
+   <children>
+      <StackPane styleClass="flow-header">
+         <padding>
+            <Insets top="20.0" right="20.0" bottom="10.0" left="20.0" />
+         </padding>
+         <children>
+            <Label fx:id="titleLabel" styleClass="flow-title" />
+            <Button styleClass="icon-button" onAction="#back" StackPane.alignment="CENTER_LEFT">
+               <graphic>
+                  <SVGPath styleClass="close-icon" content="M15 8 H1 M7 2 L1 8 L7 14" />
+               </graphic>
+            </Button>
+         </children>
+      </StackPane>
+
+      <ScrollPane styleClass="home-scroll" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+         <content>
+            <VBox styleClass="home-content" spacing="14.0">
+               <padding>
+                  <Insets top="6.0" right="20.0" bottom="20.0" left="20.0" />
+               </padding>
+               <children>
+                  <VBox fx:id="noStormPane" alignment="TOP_CENTER" spacing="10.0">
+                     <VBox.margin><Insets top="40.0" /></VBox.margin>
+                     <children>
+                        <Label text="No active hurricane" styleClass="section-title" />
+                        <Label text="Storm details will show here when a hurricane is active."
+                               styleClass="section-body" wrapText="true" textAlignment="CENTER" maxWidth="280.0" />
+                     </children>
+                  </VBox>
+
+                  <VBox fx:id="stormPane" spacing="14.0">
+                     <children>
+                        <VBox styleClass="white-card" spacing="12.0">
+                           <children>
+                              <HBox>
+                                 <children>
+                                    <Label fx:id="categoryChip" styleClass="category-chip" />
+                                 </children>
+                              </HBox>
+                              <HBox fx:id="statsRow" alignment="CENTER" spacing="10.0" />
+                           </children>
+                        </VBox>
+
+                        <VBox fx:id="locationCard" styleClass="white-card" spacing="6.0">
+                           <children>
+                              <Label text="CURRENT POSITION" styleClass="review-heading" />
+                              <Label fx:id="locationLabel" styleClass="section-body" wrapText="true" />
+                           </children>
+                        </VBox>
+
+                        <VBox fx:id="pathCard" styleClass="white-card" spacing="6.0">
+                           <children>
+                              <Label text="EXPECTED PATH" styleClass="review-heading" />
+                              <Label fx:id="pathLabel" styleClass="section-body" wrapText="true" />
+                           </children>
+                        </VBox>
+
+                        <VBox fx:id="datesCard" styleClass="white-card" spacing="6.0">
+                           <children>
+                              <Label text="TIMELINE" styleClass="review-heading" />
+                              <Label fx:id="datesLabel" styleClass="section-body" wrapText="true" />
+                           </children>
+                        </VBox>
+
+                        <HBox fx:id="limitedNote" styleClass="info-note" alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <SVGPath styleClass="info-note-icon" content="M8 1 A7 7 0 1 0 8 15 A7 7 0 1 0 8 1 Z M8 7 V11 M8 4.5 V4.8" />
+                              <Label text="More tracking details will show here as the storm is updated."
+                                     styleClass="info-note-text" wrapText="true" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+
+      <HBox fx:id="footer" styleClass="flow-footer" spacing="12.0">
+         <padding>
+            <Insets top="12.0" right="20.0" bottom="18.0" left="20.0" />
+         </padding>
+         <children>
+            <Button text="Find a Shelter" styleClass="secondary-button" maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#findShelter" />
+            <Button text="+  Get Help" styleClass="get-help-button" maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#getHelp" />
+         </children>
+      </HBox>
+   </children>
+</VBox>
