@@ -31,7 +31,7 @@
          </children>
       </VBox>
       <VBox fx:id="messagesTab" userData="messages" styleClass="nav-item" alignment="CENTER" spacing="4.0"
-            HBox.hgrow="ALWAYS" maxWidth="Infinity" onMouseClicked="#go">
+            HBox.hgrow="ALWAYS" maxWidth="Infinity" onMouseClicked="#go" visible="false" managed="false">
          <children>
             <SVGPath styleClass="nav-icon" content="M4 5 H20 V16 H9 L5 20 V16 H4 Z" />
             <Label text="Messages" styleClass="nav-label" />

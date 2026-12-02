@@ -1526,3 +1526,10 @@
 .alert-grey .alert-icon { 
     -fx-stroke: #6b7280; 
 }
+
+.address-status { 
+    -fx-background-color: #e6edf9; -fx-background-radius: 10; -fx-padding: 12 14 12 14; 
+}
+.address-status-text { 
+    -fx-text-fill: #1f2937; -fx-font-size: 13px; 
+}
