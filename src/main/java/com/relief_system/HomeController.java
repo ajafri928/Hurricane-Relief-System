@@ -203,6 +203,11 @@ public class HomeController {
     }
 
     @FXML
+    private void handleOpenHurricane() {
+        HurricaneTrackerController.open(NavController.HOME);
+    }
+
+    @FXML
     private void handleGetHelp() {
         App.setRoot(NavController.GET_HELP);
     }

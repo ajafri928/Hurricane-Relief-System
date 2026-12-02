@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<VBox styleClass="home-root" prefWidth="400.0" prefHeight="760.0" stylesheets="@styles.css, @volunteer.css, @part-b.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.relief_system.DeliveryController">
+   <children>
+      <StackPane styleClass="flow-header">
+         <padding>
+            <Insets top="20.0" right="20.0" bottom="10.0" left="20.0" />
+         </padding>
+         <children>
+            <Label text="Confirm delivery" styleClass="flow-title" />
+            <Button styleClass="icon-button" onAction="#back" StackPane.alignment="CENTER_LEFT">
+               <graphic>
+                  <SVGPath styleClass="close-icon" content="M15 8 H1 M7 2 L1 8 L7 14" />
+               </graphic>
+            </Button>
+         </children>
+      </StackPane>
+
+      <ScrollPane styleClass="home-scroll" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+         <content>
+            <VBox styleClass="home-content" spacing="14.0">
+               <padding>
+                  <Insets top="6.0" right="20.0" bottom="20.0" left="20.0" />
+               </padding>
+               <children>
+                  <HBox styleClass="success-banner" alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <SVGPath styleClass="success-icon"
+                                 content="M8 15 C5 11 3 8.5 3 6 A5 5 0 0 1 13 6 C13 8.5 11 11 8 15 Z M8 8 A2 2 0 1 0 8 4 A2 2 0 1 0 8 8 Z" />
+                        <VBox spacing="2.0">
+                           <children>
+                              <Label text="You've arrived" styleClass="success-title" />
+                              <Label fx:id="arrivedLabel" styleClass="success-text" wrapText="true" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+
+                  <Label text="What did you deliver?" styleClass="field-heading" />
+                  <VBox fx:id="itemList" styleClass="white-card" spacing="12.0" />
+
+                  <Label text="Do they still need anything?" styleClass="field-heading" />
+                  <TextArea fx:id="needsArea" promptText="e.g. They still need a generator and baby formula"
+                            wrapText="true" prefRowCount="3" />
+
+                  <HBox styleClass="white-card" alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <VBox spacing="2.0" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                           <children>
+                              <Label text="Everyone is safe" styleClass="field-heading" />
+                              <Label text="Turn off to alert the response team" styleClass="hint" />
+                           </children>
+                        </VBox>
+                        <CheckBox fx:id="safeSwitch" styleClass="switch" selected="true" onAction="#safetyChanged" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+
+      <HBox styleClass="flow-footer" spacing="12.0">
+         <padding>
+            <Insets top="12.0" right="20.0" bottom="18.0" left="20.0" />
+         </padding>
+         <children>
+            <Button text="Back" styleClass="secondary-button" prefWidth="110.0" onAction="#back" />
+            <Button fx:id="completeButton" text="Mark Complete" styleClass="primary-button" maxWidth="Infinity"
+                    HBox.hgrow="ALWAYS" onAction="#complete" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

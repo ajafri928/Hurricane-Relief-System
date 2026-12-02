@@ -1,0 +1,277 @@
+/* ---------- Part B: active task, delivery, volunteer profile, hurricane tracker ---------- */
+
+/* Step bar (Accepted / On the way / Arrived / Done) */
+.step-circle {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d1d5db;
+    -fx-border-width: 2;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-min-width: 24;
+    -fx-min-height: 24;
+    -fx-max-width: 24;
+    -fx-max-height: 24;
+}
+
+.step-done {
+    -fx-background-color: #2e7d32;
+    -fx-border-color: #2e7d32;
+}
+
+.step-current {
+    -fx-border-color: #1f4e9c;
+}
+
+.step-dot {
+    -fx-background-color: #1f4e9c;
+    -fx-background-radius: 5;
+    -fx-min-width: 10;
+    -fx-min-height: 10;
+    -fx-max-width: 10;
+    -fx-max-height: 10;
+}
+
+.step-check {
+    -fx-fill: transparent;
+    -fx-stroke: #ffffff;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.step-line {
+    -fx-background-color: #d1d5db;
+    -fx-min-height: 3;
+    -fx-pref-height: 3;
+    -fx-max-height: 3;
+    -fx-min-width: 16;
+}
+
+.step-line-done {
+    -fx-background-color: #2e7d32;
+}
+
+.step-text {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 11px;
+}
+
+.step-text-on {
+    -fx-text-fill: #111827;
+    -fx-font-weight: bold;
+}
+
+/* Requester card */
+.task-avatar {
+    -fx-background-color: #fef3c7;
+    -fx-background-radius: 22;
+}
+
+.task-avatar-text {
+    -fx-text-fill: #b45309;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.task-name {
+    -fx-text-fill: #111827;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.task-address {
+    -fx-text-fill: #4b5563;
+    -fx-font-size: 13px;
+}
+
+/* Report a problem sheet */
+.sheet-dim {
+    -fx-background-color: rgba(17, 24, 39, 0.45);
+}
+
+.sheet {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 18 18 0 0;
+}
+
+.sheet-title {
+    -fx-text-fill: #111827;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.problem-option {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d1d5db;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 14 10 14;
+    -fx-cursor: hand;
+}
+
+.problem-option.selected {
+    -fx-background-color: #e8eef9;
+    -fx-border-color: #1f4e9c;
+}
+
+.problem-radio {
+    -fx-fill: #ffffff;
+    -fx-stroke: #9ca3af;
+    -fx-stroke-width: 1.5;
+}
+
+.problem-option.selected .problem-radio {
+    -fx-stroke: #1f4e9c;
+    -fx-stroke-width: 5;
+}
+
+.problem-title {
+    -fx-text-fill: #111827;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.problem-sub {
+    -fx-text-fill: #4b5563;
+    -fx-font-size: 12px;
+}
+
+/* Green "you've arrived" / "report sent" banner */
+.success-banner {
+    -fx-background-color: #e8f5e9;
+    -fx-background-radius: 10;
+    -fx-padding: 12 14 12 14;
+}
+
+.success-icon {
+    -fx-fill: transparent;
+    -fx-stroke: #2e7d32;
+    -fx-stroke-width: 1.7;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.success-title {
+    -fx-text-fill: #2e7d32;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.success-text {
+    -fx-text-fill: #4b5563;
+    -fx-font-size: 12px;
+}
+
+/* Help delivered */
+.done-circle-outer {
+    -fx-background-color: #e8f5e9;
+    -fx-background-radius: 48;
+}
+
+.done-circle {
+    -fx-background-color: #2e7d32;
+    -fx-background-radius: 32;
+}
+
+.done-check {
+    -fx-fill: transparent;
+    -fx-stroke: #ffffff;
+    -fx-stroke-width: 3;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.big-title {
+    -fx-text-fill: #111827;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+/* Stat cards */
+.stat-number {
+    -fx-text-fill: #1f4e9c;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.stat-label {
+    -fx-text-fill: #4b5563;
+    -fx-font-size: 12px;
+}
+
+.stat-divider {
+    -fx-background-color: #e5e7eb;
+    -fx-min-width: 1;
+    -fx-pref-width: 1;
+    -fx-max-width: 1;
+}
+
+.warn-note {
+    -fx-background-color: #fef3c7;
+    -fx-background-radius: 10;
+    -fx-padding: 12 14 12 14;
+}
+
+.warn-title {
+    -fx-text-fill: #b45309;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.warn-text {
+    -fx-text-fill: #4b5563;
+    -fx-font-size: 12px;
+}
+
+/* Volunteer profile */
+.big-avatar {
+    -fx-background-color: #e6edf9;
+    -fx-background-radius: 44;
+}
+
+.big-avatar-text {
+    -fx-text-fill: #1f4e9c;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.verified-chip {
+    -fx-background-color: #dcfce7;
+    -fx-background-radius: 12;
+    -fx-text-fill: #15803d;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 10 3 10;
+}
+
+.skill-chip {
+    -fx-background-color: #e6edf9;
+    -fx-background-radius: 14;
+    -fx-text-fill: #1f4e9c;
+    -fx-font-size: 13px;
+    -fx-padding: 6 12 6 12;
+}
+
+.logout-button {
+    -fx-border-color: #c62828;
+    -fx-text-fill: #c62828;
+}
+
+.logout-button:hover {
+    -fx-background-color: #fef2f2;
+}
+
+/* Hurricane tracker */
+.category-chip {
+    -fx-background-color: #fde8e8;
+    -fx-background-radius: 12;
+    -fx-text-fill: #c62828;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 10 4 10;
+}
+
+.clickable {
+    -fx-cursor: hand;
+}
