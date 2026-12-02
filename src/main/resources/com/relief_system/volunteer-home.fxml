@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<VBox styleClass="home-root" prefWidth="400.0" prefHeight="760.0" stylesheets="@styles.css, @account.css, @volunteer.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.relief_system.VolunteerHomeController">
+   <children>
+      <ScrollPane styleClass="home-scroll" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+         <content>
+            <VBox styleClass="home-content" spacing="14.0">
+               <padding>
+                  <Insets top="28.0" right="24.0" bottom="20.0" left="24.0" />
+               </padding>
+               <children>
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="Lifeline Link · Volunteer" styleClass="home-brand" />
+                              <Label fx:id="greetingLabel" styleClass="home-greeting" />
+                           </children>
+                        </VBox>
+                        <StackPane styleClass="avatar" minWidth="44.0" minHeight="44.0" maxWidth="44.0" maxHeight="44.0">
+                           <children>
+                              <Label fx:id="initialsLabel" styleClass="avatar-text" />
+                           </children>
+                        </StackPane>
+                     </children>
+                  </HBox>
+
+                  <HBox fx:id="availabilityCard" styleClass="availability-card" alignment="CENTER_LEFT" spacing="12.0">
+                     <children>
+                        <Region styleClass="availability-dot" />
+                        <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label fx:id="availabilityTitle" styleClass="field-heading" />
+                              <Label fx:id="availabilityText" styleClass="hint" />
+                           </children>
+                        </VBox>
+                        <CheckBox fx:id="availableSwitch" styleClass="switch" onAction="#toggleAvailable" />
+                     </children>
+                  </HBox>
+
+                  <VBox fx:id="requestsSection" spacing="10.0">
+                     <children>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label text="Nearby requests" styleClass="list-title" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                              <Label text="See all" styleClass="card-link" onMouseClicked="#seeAll" />
+                           </children>
+                        </HBox>
+                        <VBox fx:id="requestList" spacing="10.0" />
+                        <Label fx:id="noRequestsLabel" text="No open requests right now." styleClass="hint" />
+                     </children>
+                  </VBox>
+
+                  <VBox fx:id="offDutySection" alignment="TOP_CENTER" spacing="10.0">
+                     <VBox.margin><Insets top="40.0" /></VBox.margin>
+                     <children>
+                        <StackPane styleClass="soft-circle" minWidth="72.0" minHeight="72.0" maxWidth="72.0" maxHeight="72.0">
+                           <children>
+                              <SVGPath styleClass="soft-icon" scaleX="1.3" scaleY="1.3" content="M6 17 V11 A6 6 0 0 1 18 11 V17 L20 19 H4 Z M10 21.5 H14" />
+                           </children>
+                        </StackPane>
+                        <Label text="You're off duty" styleClass="section-title" />
+                        <Label text="Turn on availability to see people who need help." styleClass="section-body"
+                               wrapText="true" textAlignment="CENTER" maxWidth="260.0" />
+                        <Button text="Go Available" styleClass="primary-button" prefWidth="180.0" onAction="#goAvailable" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+      <fx:include fx:id="nav" source="volunteer-nav.fxml" />
+   </children>
+</VBox>

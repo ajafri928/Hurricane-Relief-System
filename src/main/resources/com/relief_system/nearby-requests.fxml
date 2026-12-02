@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="home-root" prefWidth="400.0" prefHeight="760.0" stylesheets="@styles.css, @volunteer.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.relief_system.NearbyRequestsController">
+   <children>
+      <ScrollPane styleClass="home-scroll" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+         <content>
+            <VBox styleClass="home-content" spacing="14.0">
+               <padding>
+                  <Insets top="28.0" right="24.0" bottom="20.0" left="24.0" />
+               </padding>
+               <children>
+                  <Label text="Open requests" styleClass="page-title" />
+                  <HBox spacing="8.0">
+                     <children>
+                        <Button fx:id="allChip" userData="ALL" styleClass="chip-option, selected" onAction="#filter" />
+                        <Button text="Critical" userData="LIFE_THREATENING" styleClass="chip-option" onAction="#filter" />
+                        <Button text="High" userData="URGENT" styleClass="chip-option" onAction="#filter" />
+                        <Button text="Medium" userData="STANDARD" styleClass="chip-option" onAction="#filter" />
+                     </children>
+                  </HBox>
+                  <VBox fx:id="requestList" spacing="10.0" />
+                  <Label fx:id="emptyLabel" text="No requests match this filter." styleClass="hint" />
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+      <fx:include fx:id="nav" source="volunteer-nav.fxml" />
+   </children>
+</VBox>

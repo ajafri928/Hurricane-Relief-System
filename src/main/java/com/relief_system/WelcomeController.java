@@ -17,4 +17,9 @@ public class WelcomeController {
     private void guestHelp() {
         App.setRoot("guest-help");
     }
+
+    @FXML
+    private void volunteer() {
+        App.setRoot("volunteer-signup");
+    }
 }

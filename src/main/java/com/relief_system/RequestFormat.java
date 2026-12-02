@@ -43,7 +43,7 @@ public final class RequestFormat {
             case HELP_EN_ROUTE -> new StatusChip("Help en route", "chip-assigned", ICON_CAR);
             case COMPLETE -> new StatusChip("Complete", "chip-complete", ICON_CHECK);
             case ESCALATED_TO_911 -> new StatusChip("Escalated to 911", "chip-danger", ICON_ALERT);
-            case DENIED -> new StatusChip("Not accepted", "chip-danger", ICON_ALERT);
+            case DENIED, CANCELLED -> new StatusChip("Not accepted", "chip-danger", ICON_ALERT);
         };
     }
 

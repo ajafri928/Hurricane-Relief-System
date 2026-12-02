@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<VBox styleClass="home-root" prefWidth="400.0" prefHeight="760.0" stylesheets="@styles.css, @account.css, @volunteer.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.relief_system.VolunteerSignupController">
+   <children>
+      <VBox styleClass="flow-header" spacing="10.0">
+         <padding>
+            <Insets top="20.0" right="20.0" bottom="10.0" left="20.0" />
+         </padding>
+         <children>
+            <StackPane>
+               <children>
+                  <Label text="Become a Volunteer" styleClass="flow-title" />
+                  <Button styleClass="icon-button" onAction="#back" StackPane.alignment="CENTER_LEFT">
+                     <graphic>
+                        <SVGPath styleClass="close-icon" content="M15 8 H1 M7 2 L1 8 L7 14" />
+                     </graphic>
+                  </Button>
+                  <Button styleClass="icon-button" onAction="#close" StackPane.alignment="CENTER_RIGHT">
+                     <graphic>
+                        <SVGPath styleClass="close-icon" content="M2 2 L14 14 M14 2 L2 14" />
+                     </graphic>
+                  </Button>
+               </children>
+            </StackPane>
+            <HBox spacing="6.0">
+               <children>
+                  <Region fx:id="progress1" styleClass="progress-segment" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                  <Region fx:id="progress2" styleClass="progress-segment" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                  <Region fx:id="progress3" styleClass="progress-segment" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+               </children>
+            </HBox>
+            <Label fx:id="stepLabel" styleClass="step-label" />
+         </children>
+      </VBox>
+
+      <ScrollPane styleClass="home-scroll" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+         <content>
+            <VBox styleClass="home-content" spacing="12.0">
+               <padding>
+                  <Insets top="6.0" right="20.0" bottom="20.0" left="20.0" />
+               </padding>
+               <children>
+                  <Label fx:id="errorLabel" styleClass="error-box" wrapText="true" maxWidth="Infinity" />
+
+                  <VBox fx:id="accountPane" spacing="8.0">
+                     <children>
+                        <Label text="Create your account" styleClass="flow-heading" />
+                        <Label text="Tell us who you are." styleClass="flow-subheading" />
+                        <HBox spacing="12.0">
+                           <children>
+                              <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="First Name" styleClass="field-label" />
+                                    <TextField fx:id="firstNameField" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Last Name" styleClass="field-label" />
+                                    <TextField fx:id="lastNameField" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <Label text="Username" styleClass="field-label" />
+                        <TextField fx:id="usernameField" />
+                        <Label text="Phone number" styleClass="field-label" />
+                        <TextField fx:id="phoneField" />
+                        <Label text="Home address" styleClass="field-label" />
+                        <TextField fx:id="addressField" />
+                        <HBox spacing="12.0">
+                           <children>
+                              <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="City" styleClass="field-label" />
+                                    <TextField fx:id="cityField" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0" prefWidth="90.0" minWidth="90.0" maxWidth="90.0">
+                                 <children>
+                                    <Label text="State" styleClass="field-label" />
+                                    <TextField fx:id="stateField" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <Label text="Password" styleClass="field-label" />
+                        <PasswordField fx:id="passwordField" />
+                        <Label text="Must be at least 8 characters." styleClass="hint" />
+                     </children>
+                  </VBox>
+
+                  <VBox fx:id="skillsPane" spacing="10.0">
+                     <children>
+                        <Label text="What can you help with?" styleClass="flow-heading" />
+                        <Label text="We'll match you with requests that fit." styleClass="flow-subheading" />
+                        <Label text="Skills" styleClass="field-heading" />
+                        <FlowPane hgap="8.0" vgap="8.0">
+                           <children>
+                              <Button fx:id="firstAidButton" text="First aid / CPR" styleClass="chip-option" onAction="#toggleChip" />
+                              <Button text="Heavy lifting" styleClass="chip-option" onAction="#toggleChip" />
+                              <Button text="Spanish" styleClass="chip-option" onAction="#toggleChip" />
+                              <Button fx:id="medicalButton" text="Medical pro" styleClass="chip-option" onAction="#toggleChip" />
+                              <Button text="Childcare" styleClass="chip-option" onAction="#toggleChip" />
+                              <Button text="Pet rescue" styleClass="chip-option" onAction="#toggleChip" />
+                           </children>
+                        </FlowPane>
+                        <Label text="Do you have a vehicle?" styleClass="field-heading" />
+                        <HBox spacing="8.0">
+                           <children>
+                              <Button fx:id="noVehicleButton" text="None" styleClass="option-button, selected" maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#pickVehicle" />
+                              <Button text="Car" styleClass="option-button" maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#pickVehicle" />
+                              <Button text="Truck" styleClass="option-button" maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#pickVehicle" />
+                              <Button text="Boat" styleClass="option-button" maxWidth="Infinity" HBox.hgrow="ALWAYS" onAction="#pickVehicle" />
+                           </children>
+                        </HBox>
+                        <Label text="When are you usually free?" styleClass="field-heading" />
+                        <HBox spacing="8.0">
+                           <children>
+                              <Button text="Weekdays" styleClass="chip-option" onAction="#toggleChip" />
+                              <Button text="Evenings" styleClass="chip-option" onAction="#toggleChip" />
+                              <Button text="Weekends" styleClass="chip-option" onAction="#toggleChip" />
+                           </children>
+                        </HBox>
+                        <HBox styleClass="info-note" alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <SVGPath styleClass="info-note-icon" content="M3 7 H13 V14 H3 Z M5 7 V5 A3 3 0 0 1 11 5 V7" />
+                              <VBox spacing="2.0">
+                                 <children>
+                                    <Label text="We verify every volunteer" styleClass="field-heading" />
+                                    <Label text="Next, you'll add a photo ID to keep people safe." styleClass="info-note-text" wrapText="true" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+                  <VBox fx:id="idPane" spacing="10.0">
+                     <children>
+                        <Label text="Verify your photo ID" styleClass="flow-heading" />
+                        <Label text="We verify every volunteer to keep people safe." styleClass="flow-subheading" wrapText="true" />
+                        <VBox styleClass="white-card" spacing="8.0">
+                           <children>
+                              <Label text="Have one of these ready" styleClass="field-heading" />
+                              <Label text="• Driver's license" styleClass="section-body" />
+                              <Label text="• State ID card" styleClass="section-body" />
+                              <Label text="• Passport" styleClass="section-body" />
+                           </children>
+                        </VBox>
+                        <HBox styleClass="info-note" alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <SVGPath styleClass="info-note-icon" content="M8 1 A7 7 0 1 0 8 15 A7 7 0 1 0 8 1 Z M8 7 V11.5 M8 4.5 V4.8" />
+                              <Label text="Photo upload is coming soon. For now, keep your ID with you when you help."
+                                     styleClass="info-note-text" wrapText="true" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+
+      <HBox styleClass="flow-footer" spacing="12.0">
+         <padding>
+            <Insets top="12.0" right="20.0" bottom="18.0" left="20.0" />
+         </padding>
+         <children>
+            <Button text="Back" styleClass="secondary-button" prefWidth="110.0" onAction="#back" />
+            <Button fx:id="continueButton" styleClass="primary-button" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                    defaultButton="true" onAction="#next" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

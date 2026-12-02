@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<HBox styleClass="bottom-nav" alignment="BOTTOM_CENTER" stylesheets="@styles.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.relief_system.VolunteerNavController">
+   <children>
+      <VBox fx:id="homeTab" userData="volunteer-home" styleClass="nav-item" alignment="CENTER" spacing="4.0"
+            HBox.hgrow="ALWAYS" maxWidth="Infinity" onMouseClicked="#go">
+         <children>
+            <SVGPath styleClass="nav-icon" content="M3 11 L12 3 L21 11 V21 H15 V15 H9 V21 H3 Z" />
+            <Label text="Home" styleClass="nav-label" />
+         </children>
+      </VBox>
+      <VBox fx:id="requestsTab" userData="nearby-requests" styleClass="nav-item" alignment="CENTER" spacing="4.0"
+            HBox.hgrow="ALWAYS" maxWidth="Infinity" onMouseClicked="#go">
+         <children>
+            <SVGPath styleClass="nav-icon" content="M12 21 C8 16.5 5 13 5 9.5 A7 7 0 0 1 19 9.5 C19 13 16 16.5 12 21 Z M12 12 A2.5 2.5 0 1 0 12 7 A2.5 2.5 0 1 0 12 12 Z" />
+            <Label text="Requests" styleClass="nav-label" />
+         </children>
+      </VBox>
+      <VBox fx:id="taskTab" userData="active-task" styleClass="nav-item" alignment="CENTER" spacing="4.0"
+            HBox.hgrow="ALWAYS" maxWidth="Infinity" onMouseClicked="#go">
+         <children>
+            <SVGPath styleClass="nav-icon" content="M12 5 A7 7 0 1 0 12 19 A7 7 0 1 0 12 5 Z M12 10 A2 2 0 1 0 12 14 A2 2 0 1 0 12 10 Z M12 2 V5 M12 19 V22 M2 12 H5 M19 12 H22" />
+            <Label text="Active Task" styleClass="nav-label" />
+         </children>
+      </VBox>
+      <VBox fx:id="messagesTab" userData="messages" styleClass="nav-item" alignment="CENTER" spacing="4.0"
+            HBox.hgrow="ALWAYS" maxWidth="Infinity" onMouseClicked="#go" visible="false" managed="false">
+         <children>
+            <SVGPath styleClass="nav-icon" content="M4 5 H20 V16 H9 L5 20 V16 H4 Z" />
+            <Label text="Messages" styleClass="nav-label" />
+         </children>
+      </VBox>
+      <VBox fx:id="profileTab" userData="volunteer-profile" styleClass="nav-item" alignment="CENTER" spacing="4.0"
+            HBox.hgrow="ALWAYS" maxWidth="Infinity" onMouseClicked="#go">
+         <children>
+            <SVGPath styleClass="nav-icon" content="M12 12 A4 4 0 1 0 12 4 A4 4 0 1 0 12 12 Z M4 21 C4.5 16.5 8 15 12 15 C16 15 19.5 16.5 20 21" />
+            <Label text="Profile" styleClass="nav-label" />
+         </children>
+      </VBox>
+   </children>
+</HBox>

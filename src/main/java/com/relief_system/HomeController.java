@@ -183,6 +183,7 @@ public class HomeController {
             case COMPLETE -> "Your request has been marked complete.";
             case ESCALATED_TO_911 -> "Your request was sent to 911 emergency services.";
             case DENIED -> "Your request couldn't be accepted. You can submit a new one.";
+            case CANCELLED -> "Your request was cancelled.";
         };
     }
 
