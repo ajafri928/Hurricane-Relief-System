@@ -74,8 +74,15 @@
                               <Label text="People and pets" styleClass="section-title" />
                               <VBox fx:id="peopleList" spacing="6.0" />
                            </children>
+                            <HBox alignment="CENTER_LEFT">
+               <padding>
+                  <Insets top="6.0" right="24.0" bottom="14.0" left="24.0" />
+               </padding>
+               <children>
+                  <Label fx:id="cancelLink" text="Cancel request" styleClass="cancel-corner-link" onMouseClicked="#openCancel" />
+               </children>
+            </HBox>
                         </VBox>
-                        <Label fx:id="cancelLink" text="Cancel this request" styleClass="danger-link" onMouseClicked="#openCancel" />
                      </children>
                   </VBox>
                </content>

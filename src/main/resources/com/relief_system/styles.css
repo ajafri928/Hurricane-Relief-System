@@ -1533,3 +1533,6 @@
 .address-status-text { 
     -fx-text-fill: #1f2937; -fx-font-size: 13px; 
 }
+.chip-small.chip-complete { -fx-background-color: #dcfce7; }
+.chip-small.chip-complete .chip-text { -fx-text-fill: #15803d; }
+.chip-small.chip-complete .chip-icon { -fx-stroke: #15803d; -fx-stroke-width: 1.8; }
