@@ -75,18 +75,17 @@
                               <VBox fx:id="peopleList" spacing="6.0" />
                            </children>
                             <HBox alignment="CENTER_LEFT">
-               <padding>
-                  <Insets top="6.0" right="24.0" bottom="14.0" left="24.0" />
-               </padding>
-               <children>
-                  <Label fx:id="cancelLink" text="Cancel request" styleClass="cancel-corner-link" onMouseClicked="#openCancel" />
-               </children>
-            </HBox>
                         </VBox>
                      </children>
                   </VBox>
                </content>
             </ScrollPane>
+            <HBox alignment="CENTER_LEFT">
+            <padding>
+               <Insets top="6.0" right="24.0" bottom="14.0" left="24.0" />
+            </padding>
+            <children>
+               <Label fx:id="cancelLink" text="Cancel request" styleClass="cancel-corner-link" onMouseClicked="#openCancel" />
          </children>
       </VBox>
       <VBox fx:id="cancelOverlay" styleClass="modal-dim" alignment="CENTER" visible="false" managed="false">
