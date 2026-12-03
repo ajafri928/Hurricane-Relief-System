@@ -339,6 +339,40 @@ public class ReliefSystem {
     }
 
     /**
+     * Lists every shelter.
+     *
+     * @return all shelters
+     */
+    public ArrayList<Shelter> getShelters() {
+        return shelterManagement.getShelters();
+    }
+
+    /**
+     * Returns the shelter picked with selectShelter.
+     *
+     * @return the selected shelter
+     */
+    public Shelter getSelectedShelter() {
+        return requireShelter();
+    }
+
+    /**
+     * Driving miles from the signed-in user to a shelter, falling back to
+     * straight-line miles if the map service can't be reached.
+     *
+     * @param shelter the shelter
+     * @return the distance in miles, or -1 if it can't be worked out
+     */
+    public double milesToShelter(Shelter shelter) {
+        requireLogin();
+        double miles = reliefManagement.drivingMiles(currentUser.getLocation(), shelter.getLocation());
+        if (miles < 0) {
+            miles = reliefManagement.milesBetween(currentUser.getLocation(), shelter.getLocation());
+        }
+        return miles;
+    }
+
+    /**
      * Selects a shelter by its id.
      *
      * @param shelterId the shelter's id

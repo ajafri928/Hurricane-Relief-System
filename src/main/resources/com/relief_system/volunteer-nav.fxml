@@ -30,11 +30,11 @@
             <Label text="Active Task" styleClass="nav-label" />
          </children>
       </VBox>
-      <VBox fx:id="messagesTab" userData="messages" styleClass="nav-item" alignment="CENTER" spacing="4.0"
-            HBox.hgrow="ALWAYS" maxWidth="Infinity" onMouseClicked="#go" visible="false" managed="false">
+      <VBox fx:id="sheltersTab" userData="shelters" styleClass="nav-item" alignment="CENTER" spacing="4.0"
+            HBox.hgrow="ALWAYS" maxWidth="Infinity" onMouseClicked="#go">
          <children>
-            <SVGPath styleClass="nav-icon" content="M4 5 H20 V16 H9 L5 20 V16 H4 Z" />
-            <Label text="Messages" styleClass="nav-label" />
+            <SVGPath styleClass="nav-icon" content="M3 6 L9 3 L15 6 L21 3 V18 L15 21 L9 18 L3 21 Z M9 3 V18 M15 6 V21" />
+            <Label text="Shelters" styleClass="nav-label" />
          </children>
       </VBox>
       <VBox fx:id="profileTab" userData="volunteer-profile" styleClass="nav-item" alignment="CENTER" spacing="4.0"
