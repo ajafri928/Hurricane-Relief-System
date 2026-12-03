@@ -200,9 +200,9 @@ public class AlertsController {
 
         HBox card = new HBox(bar, body);
         card.getStyleClass().addAll("alert-card", alert.color());
-        if (alert.link() != null) {
-            card.setCursor(Cursor.HAND);
-            card.setOnMouseClicked(event -> App.setRoot(alert.link()));
+        if (alert.icon().equals(ICON_STORM)) {
+            card.setStyle("-fx-cursor: hand;");
+            card.setOnMouseClicked(event -> HurricaneTrackerController.open(NavController.ALERTS));
         }
         return card;
     }

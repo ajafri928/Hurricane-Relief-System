@@ -16,3 +16,10 @@
     -fx-font-size: 14px;
     -fx-font-weight: bold;
 }
+
+.cancel-corner-link {
+    -fx-text-fill: #6b7280;
+    -fx-font-size: 12px;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
