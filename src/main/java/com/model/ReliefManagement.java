@@ -173,7 +173,7 @@ public class ReliefManagement {
     }
 
     /** Road distance in miles along MapTools' route, or -1 if it can't be found. */
-    private double drivingMiles(Location from, Location to) {
+    double drivingMiles(Location from, Location to) {
         if (from == null || to == null) {
             return -1;
         }
@@ -202,7 +202,7 @@ public class ReliefManagement {
      * Straight-line distance in miles between two locations.
      * Returns -1 when either location has no coordinates.
      */
-    private double milesBetween(Location a, Location b) {
+    double milesBetween(Location a, Location b) {
         if (a == null || b == null) {
             return -1;
         }

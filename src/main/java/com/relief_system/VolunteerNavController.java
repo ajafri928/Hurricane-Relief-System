@@ -9,7 +9,7 @@ public class VolunteerNavController {
     public static final String HOME = "volunteer-home";
     public static final String REQUESTS = "nearby-requests";
     public static final String ACTIVE_TASK = "active-task";
-    public static final String MESSAGES = "messages";
+    public static final String SHELTERS = "shelters";
     public static final String PROFILE = "volunteer-profile";
 
     @FXML
@@ -19,12 +19,12 @@ public class VolunteerNavController {
     @FXML
     private VBox taskTab;
     @FXML
-    private VBox messagesTab;
+    private VBox sheltersTab;
     @FXML
     private VBox profileTab;
 
     public void setActive(String screen) {
-        for (VBox tab : new VBox[] { homeTab, requestsTab, taskTab, messagesTab, profileTab }) {
+        for (VBox tab : new VBox[] { homeTab, requestsTab, taskTab, sheltersTab, profileTab }) {
             tab.getStyleClass().remove("nav-active");
             if (screen.equals(tab.getUserData())) {
                 tab.getStyleClass().add("nav-active");

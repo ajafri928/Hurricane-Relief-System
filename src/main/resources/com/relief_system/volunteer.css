@@ -76,3 +76,26 @@
     -fx-text-fill: #15803d;
     -fx-font-size: 13px;
 }
+
+.info-chip {
+    -fx-background-color: #eef1f6;
+    -fx-background-radius: 12;
+    -fx-padding: 4 10 4 10;
+    -fx-text-fill: #1f2937;
+    -fx-font-size: 13px;
+}
+
+.shelter-open {
+    -fx-background-color: #dcfce7;
+    -fx-text-fill: #166534;
+}
+
+.shelter-full {
+    -fx-background-color: #fdf0c4;
+    -fx-text-fill: #78350f;
+}
+
+.shelter-closed {
+    -fx-background-color: #e5e7eb;
+    -fx-text-fill: #374151;
+}
