@@ -53,7 +53,7 @@ public class DeliveryController {
                 itemList.getChildren().add(checkBox(item.trim(), true));
             }
         }
-        itemList.getChildren().add(checkBox("Shelter info", false));
+        itemList.getChildren().add(checkBox("Supplies", false));
     }
 
     private static CheckBox checkBox(String text, boolean selected) {

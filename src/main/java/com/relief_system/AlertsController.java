@@ -12,6 +12,7 @@ import com.model.User;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.Cursor;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
@@ -27,8 +28,13 @@ public class AlertsController {
     private static final String ICON_PERSON = "M8 7.5 A3 3 0 1 0 8 1.5 A3 3 0 1 0 8 7.5 Z M2 15 C2.4 11.8 4.8 10.3 8 10.3 C11.2 10.3 13.6 11.8 14 15";
     private static final String ICON_CHECK = "M2.5 8.5 L6.5 12.5 L13.5 4";
     private static final String ICON_WARNING = "M8 1.5 L15 14 H1 Z M8 6 V9.5 M8 11.8 V12";
+    private static final String ICON_SHELTER = "M1.5 7.5 L8 2 L14.5 7.5 M3.5 6 V14 H12.5 V6";
 
-    private record Alert(String section, String color, String icon, String title, String message, LocalDateTime time) {
+    private record Alert(String section, String color, String icon, String title, String message, LocalDateTime time,
+            String link) {
+        Alert(String section, String color, String icon, String title, String message, LocalDateTime time) {
+            this(section, color, icon, title, message, time, null);
+        }
     }
 
     @FXML
@@ -61,6 +67,12 @@ public class AlertsController {
             alerts.add(new Alert("URGENT", "alert-orange", ICON_STORM,
                     name + " is now Category " + hurricane.getCategory(),
                     "Stay alert and be ready to move to a shelter.", null));
+            long open = facade.getShelters().stream()
+                    .filter(shelter -> "OPEN".equals(shelter.getOperationalStatus())).count();
+            if (open > 0) {
+                alerts.add(new Alert("URGENT", "alert-blue", ICON_SHELTER, open + " shelters are open",
+                        "See them on the map →", null, "shelters"));
+            }
         }
 
         if (facade.getCurrentUser() != null) {
