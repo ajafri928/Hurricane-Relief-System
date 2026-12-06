@@ -38,8 +38,8 @@ Built around a facade entry point with singleton managers for each subsystem, ba
 ---
 
 ## Presentation Section
-[Watch the backend demo on YouTube](https://youtu.be/IHKQ3QOQjfw)
-[Watch the GUI demo on YouTube](https://youtu.be/MDycfZbxTks)
+- [Watch the backend demo on YouTube](https://youtu.be/IHKQ3QOQjfw)
+- [Watch the GUI demo on YouTube](https://youtu.be/MDycfZbxTks)
 
 
 
